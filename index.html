@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salesforce Admin Study Checklist</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+  :root{--bg:#0a0a0f;--card:#111118;--border:#1e1e2e;--accent:#00d4aa;--accent2:#ff6b35;--accent3:#7c3aed;--text:#e2e8f0;--muted:#64748b;--done:#1e3a2f;--done-text:#4ade80;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;padding:24px 16px 80px;}
+  header{text-align:center;padding:32px 0 24px;border-bottom:1px solid var(--border);margin-bottom:28px;}
+  header h1{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  header p{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.75rem;margin-top:6px;}
+  .progress-bar-wrap{max-width:600px;margin:18px auto 0;}
+  .progress-label{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);margin-bottom:6px;}
+  .progress-label span:last-child{color:var(--accent);font-weight:700;}
+  .progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent3),var(--accent));border-radius:3px;transition:width .4s ease;}
+  .save-status{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);text-align:center;margin-top:8px;min-height:14px;}
+  .save-status.saved{color:var(--done-text);}
+  .controls{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;}
+  .controls button{background:var(--card);border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:6px 14px;border-radius:4px;cursor:pointer;transition:all .2s;}
+  .controls button:hover{border-color:var(--accent);color:var(--accent);}
+  .search-wrap{max-width:500px;margin:0 auto 24px;}
+  .search-wrap input{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.8rem;padding:10px 14px;border-radius:6px;outline:none;transition:border-color .2s;}
+  .search-wrap input:focus{border-color:var(--accent);}.search-wrap input::placeholder{color:var(--muted);}
+  .section{max-width:750px;margin:0 auto 20px;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .section:hover{border-color:#2e2e4e;}
+  .section-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none;background:#0e0e1a;border-bottom:1px solid var(--border);}
+  .section-header:hover{background:#12121f;}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--accent3);background:#1a0f2e;border:1px solid var(--accent3);padding:2px 7px;border-radius:3px;white-space:nowrap;}
+  .section-title{font-size:.95rem;font-weight:700;flex:1;letter-spacing:.3px;}
+  .section-badge{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);white-space:nowrap;}
+  .section-badge.all-done{color:var(--done-text);}
+  .chevron{color:var(--muted);font-size:.75rem;transition:transform .2s;}
+  .section.collapsed .chevron{transform:rotate(-90deg);}
+  .section.collapsed .items-wrap{display:none;}
+  .items-wrap{padding:6px 0;}
+  .topic-item{display:flex;align-items:flex-start;gap:12px;padding:9px 18px;cursor:pointer;transition:background .15s;}
+  .topic-item:hover{background:#0e0e1a;}.topic-item.done{background:var(--done);}
+  .topic-item.done .topic-text{text-decoration:line-through;color:var(--done-text);opacity:.7;}
+  .topic-item.done .cert-tag{opacity:.5;}
+  .checkbox{width:16px;height:16px;min-width:16px;border:1.5px solid var(--muted);border-radius:3px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .topic-item.done .checkbox{background:var(--done-text);border-color:var(--done-text);}
+  .checkbox-tick{display:none;color:#0a0a0f;font-size:.65rem;font-weight:900;}
+  .topic-item.done .checkbox-tick{display:block;}
+  .topic-text{font-size:.85rem;line-height:1.5;flex:1;color:#c8d3e0;}
+  .cert-tag{font-family:'JetBrains Mono',monospace;font-size:.6rem;background:#2a1506;color:var(--accent2);border:1px solid var(--accent2);padding:1px 5px;border-radius:3px;white-space:nowrap;margin-top:2px;}
+  .hidden{display:none!important;}
+  footer{text-align:center;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.65rem;margin-top:40px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Salesforce Admin Study Checklist</h1>
+  <p>Open this file locally in Chrome · Progress saved automatically</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-label"><span>Overall Progress</span><span id="progress-text">0 / 0 done</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <div class="save-status" id="save-status"></div>
+</header>
+<div class="controls">
+  <button onclick="expandAll()">Expand All</button>
+  <button onclick="collapseAll()">Collapse All</button>
+  <button onclick="clearAll()">Reset All</button>
+  <button onclick="filterDone(false)">Show Remaining</button>
+  <button onclick="filterDone(true)">Show All</button>
+</div>
+<div class="search-wrap"><input type="text" id="search" placeholder="Search topics..." oninput="searchTopics()"></div>
+<div id="sections-container"></div>
+<footer><p>Salesforce_Notes_upto_15-04-2026 · 176 topics · 18 sections</p></footer>
+
+<script>
+const STORAGE_KEY = 'sf_checklist_v3';
+
+const DATA = [
+  {id:"s1",num:"01",title:"Salesforce Platform Basics",topics:[
+    {id:"t1",text:"Declarative vs Programmatic (Point & Click) Approach"},
+    {id:"t2",text:"Classic vs Lightning Experience"},
+    {id:"t3",text:"Setup Icon, Profile Icon, App Launcher, Global Search, Local Search"},
+    {id:"t4",text:"Developer Edition & Trailhead Account Setup"},
+    {id:"t5",text:"How data is stored — Objects (Tables), Records (Rows), Fields (Columns)"},
+  ]},
+  {id:"s2",num:"02",title:"Objects & Fields",topics:[
+    {id:"t6",text:"Standard Objects — defined by Salesforce (e.g. Account, Contact, Opportunity)"},
+    {id:"t7",text:"Custom Objects — user-created, API name appended with __c"},
+    {id:"t8",text:"Object IDs (15-digit) vs Record IDs (18-digit)"},
+    {id:"t9",text:"Standard Fields — Name, Owner, Created By, Modified By"},
+    {id:"t10",text:"Custom Field Data Types — Text, Number, Currency, Date, Date/Time, Picklist, Multi-select Picklist, Text Area (Long), Percent, Auto Number, Formula, Checkbox"},
+    {id:"t11",text:"Creating Tabs for Custom Objects"},
+    {id:"t12",text:"Page Layouts — arranging fields into sections"},
+    {id:"t13",text:"Field Dependency — Controlling Field vs Dependent Field",cert:true},
+    {id:"t14",text:"Controlling Field rules: standard/custom checkbox or picklist, must have <300 values",cert:true},
+    {id:"t15",text:"Dependent Field rules: custom picklist or multi-select picklist only",cert:true},
+    {id:"t16",text:"Tab Visibility: Default On, Default Off, Tab Hidden",cert:true},
+  ]},
+  {id:"s3",num:"03",title:"Relationships",topics:[
+    {id:"t17",text:"Lookup Relationship — loosely coupled, no cascade delete, null allowed, independent OWD/sharing"},
+    {id:"t18",text:"Master-Detail Relationship — tightly coupled, cascade delete, not nullable, security controlled by parent"},
+    {id:"t19",text:"Max 40 relationships per child (38 Lookup + 2 MD)",cert:true},
+    {id:"t20",text:"Many-to-Many using Junction Object (two MD relationships to two parent objects)"},
+    {id:"t21",text:"Self-Relationship — lookup to same object, max 40 self-lookups; e.g. Campaign Hierarchy"},
+    {id:"t22",text:"External Relationships — Indirect Lookup, External Lookup"},
+    {id:"t23",text:"Hierarchical Relationship"},
+    {id:"t24",text:"Relationship field is always created on the Child object"},
+    {id:"t25",text:"Roll-Up Summary Fields — only on Master-Detail; Sum, Count, Min, Max from child records"},
+    {id:"t26",text:"Schema Builder — visual drag-and-drop, real-time updates, view all objects and relationships"},
+  ]},
+  {id:"s4",num:"04",title:"User Management & Security",topics:[
+    {id:"t27",text:"Every user must have a valid Salesforce License"},
+    {id:"t28",text:"Every user must be assigned a Profile; one user = one profile; one profile = many users"},
+    {id:"t29",text:"Company Information — checking Org ID and available licenses"},
+    {id:"t30",text:"Login Access Policies — Admin can log in as any user; Force relogin after Login-As-User"},
+    {id:"t31",text:"Profile settings: App Level Access, Tab Level Access, Object Level CRUD, Login Hours, IP Ranges, Admin Permissions, Password Policies, FLS"},
+    {id:"t32",text:"Custom Object Level Access: Create, Read, Update, Delete per profile"},
+    {id:"t33",text:"Permission Sets — grant additional permissions beyond profile; max 1000 per org",cert:true},
+    {id:"t34",text:"Permission Sets: Apps, System, Object Level Settings — assign to specific users only"},
+    {id:"t35",text:"Field Level Security (FLS) — Visible+Editable, Visible+Read Only, Not Visible"},
+    {id:"t36",text:"FLS can be set via Profile, Permission Set, While Creating a Field, or Page Layout (read-only only)"},
+  ]},
+  {id:"s5",num:"05",title:"Record-Level Security",topics:[
+    {id:"t37",text:"OWD: Private, Public Read Only, Public Read/Write, Controlled by Parent, Public Read/Write/Transfer (Leads & Cases only)"},
+    {id:"t38",text:"Grant Access Using Hierarchies — users above in role hierarchy can access subordinate records"},
+    {id:"t39",text:"Role Hierarchy setup — CEO > SVP HR/Dev > HR Manager/PM > HR Recruiter/SE"},
+    {id:"t40",text:"Queues — shared workload; records wait until accepted; specify supported objects and members",cert:true},
+    {id:"t41",text:"Manual Sharing — sharing a single record manually with another user"},
+    {id:"t42",text:"Sharing Rules — automatic exceptions to OWD; can only grant wider access, NOT restrict",cert:true},
+    {id:"t43",text:"Criteria-Based Sharing Rules vs Owner-Based Sharing Rules"},
+    {id:"t44",text:"Roles and Subordinates — includes all users in a role and all roles below it"},
+    {id:"t45",text:"Record Access Levels: Full Access (View/Edit/Transfer/Delete/Share), Read/Write, Read Only"},
+    {id:"t46",text:"Field History Tracking — tracks who changed what, when, old/new values; enable on object creation",cert:true},
+    {id:"t47",text:"Setup Audit Trail & Login History — org-level change tracking"},
+  ]},
+  {id:"s6",num:"06",title:"Record Types",topics:[
+    {id:"t48",text:"Record Types — different page layouts and picklist values per user profile"},
+    {id:"t49",text:"Creating Record Types and assigning to specific Profiles"},
+    {id:"t50",text:"Assigning different Page Layouts per Record Type"},
+    {id:"t51",text:"Controlling Picklist values per Record Type (e.g. Dept & PayGrade dependency)"},
+  ]},
+  {id:"s7",num:"07",title:"Automation — Formula Fields & Validation Rules",topics:[
+    {id:"t52",text:"Simple Formula Fields — basic calculations (e.g. HRA = 30% of Basic Salary)"},
+    {id:"t53",text:"Advanced Formula Fields — TODAY(), DATEVALUE(), ISPICKVAL(), ISBLANK(), AND(), OR()"},
+    {id:"t54",text:"Cross-Object Formula Fields — reference parent/grandparent fields, up to 10 levels, max 10 unique relationships per object",cert:true},
+    {id:"t55",text:"Roll-Up Summary Fields — Sum, Count, Min, Max; Master-Detail only"},
+    {id:"t56",text:"Validation Rules — formula must return TRUE to block save; enforces data quality"},
+    {id:"t57",text:"Conditionally Required Fields — using ISBLANK() + checkbox combo in validation rule"},
+    {id:"t58",text:"REGEX() — format enforcement (e.g. two capital letters for State/Province field)"},
+  ]},
+  {id:"s8",num:"08",title:"Automation — Workflow Rules",topics:[
+    {id:"t59",text:"Workflow Rules overview — Immediate vs Time-Dependent automation"},
+    {id:"t60",text:"Evaluation Criteria: Created only / Created & edited / Created & edited to subsequently meet criteria"},
+    {id:"t61",text:"Rule Criteria — conditions that trigger the workflow actions"},
+    {id:"t62",text:"Workflow Actions: Field Update, Email Alert, Assign Task, Outbound SOAP Message"},
+    {id:"t63",text:"Time-Dependent Workflow — actions fire after a time offset (e.g. 1 hour after creation)"},
+    {id:"t64",text:"Email Templates and Email Alerts — From Current User's email or Org-Wide Email address"},
+  ]},
+  {id:"s9",num:"09",title:"Automation — Approval Process",topics:[
+    {id:"t65",text:"Jump Start Approval Process — quick single-step auto-setup"},
+    {id:"t66",text:"Step-by-Step Standard Approval Process — full manual configuration"},
+    {id:"t67",text:"Multi-Step Approval — sequential steps, each with its own approver"},
+    {id:"t68",text:"Skip Level Approval — bypass intermediate approver based on criteria"},
+    {id:"t69",text:"Entry Criteria — conditions a record must meet to enter the approval process"},
+    {id:"t70",text:"Final Approval Actions vs Final Rejection Actions (field updates, email alerts)"},
+    {id:"t71",text:"Recall action — submitter can recall a submitted record"},
+    {id:"t72",text:"Status field values used: Pending, Approved, Rejected, Recalled"},
+  ]},
+  {id:"s10",num:"10",title:"Automation — Process Builder",topics:[
+    {id:"t73",text:"Process Builder vs Workflow differences — visual display, create records, launch flow, post to chatter, submit for approval, update related records",cert:true},
+    {id:"t74",text:"11 PB Actions: Apex, Create Record, Email Alert, Flows, Post to Chatter, Processes, Quick Action, Quip, Custom Notification, Submit for Approval, Update Records"},
+    {id:"t75",text:"Trigger: when a record is created or edited"},
+    {id:"t76",text:"PB can update fields on a related record (Workflow can only update parent)"},
+    {id:"t77",text:"PB can insert/update an ID field; Workflow cannot"},
+    {id:"t78",text:"PB supports bulk record inserts/updates in most situations"},
+  ]},
+  {id:"s11",num:"11",title:"Automation — Flows",topics:[
+    {id:"t79",text:"Screen Flows — user-facing interactive screens with input fields and buttons"},
+    {id:"t80",text:"Record-Triggered Flows — Before Save (fast fields, same record) and After Save (DML operations)"},
+    {id:"t81",text:"Scheduled Record-Triggered Flows — set Date, Timing, Frequency (Once/Daily/Weekly), Condition"},
+    {id:"t82",text:"Autolaunched Flows — no UI; called from Process Builder, Apex, or other flows"},
+    {id:"t83",text:"Flow Elements: Screen, Get Records, Create Records, Update Records, Decision, Loop, Assignment, Email Alert, Fault Path"},
+    {id:"t84",text:"Variables — Text, Record, Collection; 'Available for Input' checkbox for passing data in"},
+    {id:"t85",text:"Before Save = no extra DML governor; used for fast field updates on the same record"},
+    {id:"t86",text:"Deploying Flows on Record Pages via Lightning App Builder"},
+    {id:"t87",text:"Passing Record ID into a Flow — check 'Pass Record ID into this variable' on page"},
+    {id:"t88",text:"Loop Element — iterating through a collection variable (First item to last item)"},
+    {id:"t89",text:"Fault Path — handle errors from Get Records or DML; display {!$Flow.FaultMessage}"},
+    {id:"t90",text:"Scheduled Triggered Flow — condition on field value, timing offset, runs once or repeatedly"},
+  ]},
+  {id:"s12",num:"12",title:"Reports & Dashboards",topics:[
+    {id:"t91",text:"Why Reports — analysis, decisions, forecasting, trend analysis, data visualization"},
+    {id:"t92",text:"4 Report Types: Tabular, Summary, Matrix, Joined",cert:true},
+    {id:"t93",text:"Tabular — rows and columns only; fastest but least flexible"},
+    {id:"t94",text:"Summary — grouped by rows; supports subtotals and aggregate functions"},
+    {id:"t95",text:"Matrix — grouped by rows AND columns; cross-tabulation"},
+    {id:"t96",text:"Joined Report — two or more reports in blocks in a single view"},
+    {id:"t97",text:"Aggregate Functions on reports — Sum, Min, Max, Count, Average"},
+    {id:"t98",text:"Conditional Formatting — Summary and Matrix only, NOT Tabular",cert:true},
+    {id:"t99",text:"Custom Formula Columns — Summary and Matrix only",cert:true},
+    {id:"t100",text:"Subscribe a Report — define conditions, schedule, notification method",cert:true},
+    {id:"t101",text:"Schedule a Report (no conditions) vs Subscribe (with conditions); Email Report"},
+    {id:"t102",text:"Printable Report — Classic only, not available in Lightning",cert:true},
+    {id:"t103",text:"Custom Report Types — framework built off object relationships; define objects, relationships, fields"},
+    {id:"t104",text:"Bucket Fields — group picklist/field values into custom named buckets on a report"},
+    {id:"t105",text:"Dashboards — visual charts from reports; NOT dynamic, must refresh; max 20 components",cert:true},
+    {id:"t106",text:"Cannot add Tabular Report to a Dashboard",cert:true},
+    {id:"t107",text:"Dashboard Subscribe — user must have valid Salesforce license or Work.com profile",cert:true},
+    {id:"t108",text:"Dashboard Filters — apply filters across dashboard components"},
+  ]},
+  {id:"s13",num:"13",title:"Data Management",topics:[
+    {id:"t109",text:"Salesforce uses Oracle as its underlying database"},
+    {id:"t110",text:"DML Operations: Insert, Update, Upsert, Delete, UnDelete, Hard Delete (Merge in Apex only)"},
+    {id:"t111",text:"Data Import Wizard — Insert, Update, Upsert; max 50K records; CSV only; supports custom objects + selected standard objects (Accounts, Contacts, Leads, Campaign Members, Solutions)",cert:true},
+    {id:"t112",text:"Data Loader — external client; Insert, Update, Upsert, Delete, UnDelete, Hard Delete, Export, Export All; max 150 million records; requires JDK 17",cert:true},
+    {id:"t113",text:"Export vs Export All — Export All includes records in Recycle Bin",cert:true},
+    {id:"t114",text:"Data Loader supports ALL standard and custom objects; creates success/failure CSV log files"},
+    {id:"t115",text:"Data Loader: OAuth authentication; schedule regular loads; SOQL query for export"},
+    {id:"t116",text:"External ID — marks field as external system primary key; auto-indexed; used in Upsert; max 7 per object; field type: Text/Number/Email/Auto-Number",cert:true},
+    {id:"t117",text:"External ID is not case-sensitive (unless Unique + case-sensitive option is selected)"},
+    {id:"t118",text:"DataLoader.io — MuleSoft cloud-based data tool"},
+    {id:"t119",text:"Workbench — web-based tool for SOQL queries and data operations"},
+    {id:"t120",text:"Data Export (Scheduled) — manual or auto-scheduled; download link valid 48 hours",cert:true},
+    {id:"t121",text:"Mass Delete — only available for certain standard objects, not all",cert:true},
+    {id:"t122",text:"Hard Delete — requires 'Bulk API Hard Delete' user permission to permanently purge from Recycle Bin",cert:true},
+  ]},
+  {id:"s14",num:"14",title:"Sales Cloud",topics:[
+    {id:"t123",text:"Sales Cloud objects: Campaign, Leads, Accounts, Contacts, Opportunities, Products, Price Books, Quotes, Contracts, Orders"},
+    {id:"t124",text:"Web-to-Lead — capture info from website and auto-generate leads in Salesforce"},
+    {id:"t125",text:"Lead Assignment Rules — auto-assign leads to users or queues; only ONE rule active at a time",cert:true},
+    {id:"t126",text:"Auto-Response Rules — auto email reply to leads; select email template per criteria"},
+    {id:"t127",text:"Lead Conversion — creates Account, Contact, Opportunity; converted lead disappears from Leads object"},
+    {id:"t128",text:"Lead Validation Rule before conversion — require Email, Phone, Rating to be filled first"},
+    {id:"t129",text:"Products — product catalog (name/details only, pricing is in Price Books)"},
+    {id:"t130",text:"Price Books — Standard Price Book (default) and Custom Price Books; Price Book Entries = Products + Prices"},
+    {id:"t131",text:"Adding Products to Opportunity — choose Price Book, then add products with prices"},
+    {id:"t132",text:"Quote Process — create → add products → discount → sync → PDF → share with customer"},
+    {id:"t133",text:"Opportunity Stages: Closed Won, Closed Lost; update Lead Source and Primary Campaign Source"},
+    {id:"t134",text:"Kanban Board — pipeline visualization; drag opportunity cards across stages"},
+  ]},
+  {id:"s15",num:"15",title:"Service Cloud",topics:[
+    {id:"t135",text:"Case = Complaint / Service Request / Ticket / Incident — standard object"},
+    {id:"t136",text:"Case channels: Call, Email-to-Case, Chat/Softphone, Web-to-Case, Messaging Agents"},
+    {id:"t137",text:"Web-to-Case — HTML form on website auto-creates case in Salesforce"},
+    {id:"t138",text:"Case Auto-Response Rules — auto email to customer acknowledging case creation"},
+    {id:"t139",text:"Case Assignment Rules — auto-assign cases to agents or queues"},
+    {id:"t140",text:"Case Escalation Rules — auto-escalate if not resolved within time; uses Business Hours",cert:true},
+    {id:"t141",text:"Business Hours — configure operating days/hours; associated with escalation rules"},
+    {id:"t142",text:"Solutions — standard object; Classic only, NOT in Lightning; detailed description of issue + resolution",cert:true},
+    {id:"t143",text:"Solution Categories, Solution Status (Reviewed), linking Solution to Case, publishing solutions"},
+    {id:"t144",text:"Approval Process for Solutions — new solution goes to Solution Manager profile user for approval"},
+    {id:"t145",text:"Email-to-Case vs On-Demand Email-to-Case — two types",cert:true},
+    {id:"t146",text:"Email-to-Case: desktop client required, inside firewall, accepts >25MB, max 2500 cases/day"},
+    {id:"t147",text:"On-Demand Email-to-Case: no desktop client, outside firewall, rejects >25MB, max = licenses × 1000 (up to 1M/day)"},
+    {id:"t148",text:"Routing Addresses for Email-to-Case — each support email maps to a routing address in Salesforce"},
+    {id:"t149",text:"Knowledge Articles — Lightning only; requires Knowledge License / Salesforce Content User enabled; API name: Knowledge__kav"},
+    {id:"t150",text:"Knowledge component in Service Console — suggested articles, attach/follow articles, search across cases"},
+    {id:"t151",text:"Case Automation Tools: Queues, Assignment Rules, Escalation Rules, Auto-Response Rules"},
+  ]},
+  {id:"s16",num:"16",title:"Experience Cloud",topics:[
+    {id:"t152",text:"Experience Cloud (formerly Community Cloud) — branded digital experiences for customers, partners, employees"},
+    {id:"t153",text:"Customer Portal, Partner Portal, Help Forum, Support Community use cases"},
+    {id:"t154",text:"Community members: Faculty/Student (university), Doctor/Patient (hospital), Customer/Partner (company)"},
+  ]},
+  {id:"s17",num:"17",title:"CRM Concepts & Recruitment Data Model",topics:[
+    {id:"t155",text:"CRM fundamentals — Lead → Qualify → Convert → Account + Contact + Opportunity"},
+    {id:"t156",text:"Recruitment App Data Model: Position, Job Application, Candidate, Interviewer, Review, Offer, Job Posting, Job Posting Site"},
+    {id:"t157",text:"Lead Generation channels: Campaigns, Web-to-Lead, Digital Marketing, Referrals, Email Marketing, Tele-marketing"},
+    {id:"t158",text:"Sales process: Lead → Qualify → Demo → Convert → Opportunity → Quote → Order → Closed Won"},
+    {id:"t159",text:"Org Structure — CEO > SVP HR/Dev > HR Manager/PM > HR Recruiter/SE (basis for role hierarchy)"},
+  ]},
+  {id:"s18",num:"18",title:"⚡ Certification Quick-Fire Facts",topics:[
+    {id:"t160",text:"Data Import Wizard max records: 50,000",cert:true},
+    {id:"t161",text:"Data Loader max records: 150 million",cert:true},
+    {id:"t162",text:"Max Permission Sets per org: 1,000",cert:true},
+    {id:"t163",text:"Max External IDs per object: 7 (Text/Number/Email/AutoNumber only)",cert:true},
+    {id:"t164",text:"Max relationships per child object: 40 (38 Lookup + 2 MD)",cert:true},
+    {id:"t165",text:"Max self-lookups per object: 40",cert:true},
+    {id:"t166",text:"Max dashboard components: 20",cert:true},
+    {id:"t167",text:"Conditional formatting & Custom Formula columns: Summary and Matrix reports ONLY",cert:true},
+    {id:"t168",text:"Tabular report CANNOT be added to a Dashboard",cert:true},
+    {id:"t169",text:"Only ONE Lead Assignment Rule can be active at a time",cert:true},
+    {id:"t170",text:"Data Export download link expires in 48 hours",cert:true},
+    {id:"t171",text:"Hard Delete requires 'Bulk API Hard Delete' user permission",cert:true},
+    {id:"t172",text:"Solutions available in Classic only — not upgraded to Lightning",cert:true},
+    {id:"t173",text:"Field Dependency: controlling field must have fewer than 300 values",cert:true},
+    {id:"t174",text:"Cross-Object Formula: max 10 levels up, max 10 unique relationships per object",cert:true},
+    {id:"t175",text:"Sharing Rules can only grant WIDER access — cannot restrict access",cert:true},
+    {id:"t176",text:"Queue: records stay until a member accepts them or they are transferred",cert:true},
+  ]},
+];
+
+// ── localStorage helpers ─────────────────────────────────────────────────────
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checked));
+    setStatus('saved', 'Saved ✓');
+    setTimeout(() => setStatus('', ''), 1500);
+  } catch { setStatus('', ''); }
+}
+function setStatus(cls, msg) {
+  const el = document.getElementById('save-status');
+  el.className = 'save-status' + (cls ? ' ' + cls : '');
+  el.textContent = msg;
+}
+
+// ── State ────────────────────────────────────────────────────────────────────
+let checked = loadProgress();
+let showAllMode = true;
+
+// ── UI ───────────────────────────────────────────────────────────────────────
+function buildUI() {
+  const container = document.getElementById('sections-container');
+  container.innerHTML = '';
+  DATA.forEach(section => {
+    const doneCnt = section.topics.filter(t => checked[t.id]).length;
+    const total = section.topics.length;
+    const allDone = doneCnt === total;
+    const sectionEl = document.createElement('div');
+    sectionEl.className = 'section';
+    sectionEl.id = 'sec_' + section.id;
+    sectionEl.innerHTML = `
+      <div class="section-header" onclick="toggleSection('${section.id}')">
+        <span class="section-num">${section.num}</span>
+        <span class="section-title">${section.title}</span>
+        <span class="section-badge${allDone ? ' all-done' : ''}" id="badge_${section.id}">${doneCnt}/${total}</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="items-wrap" id="items_${section.id}"></div>`;
+    const itemsWrap = sectionEl.querySelector('.items-wrap');
+    section.topics.forEach(topic => {
+      const isDone = !!checked[topic.id];
+      const item = document.createElement('div');
+      item.className = 'topic-item' + (isDone ? ' done' : '');
+      item.id = 'item_' + topic.id;
+      item.onclick = () => toggleItem(topic.id, section.id);
+      item.innerHTML = `<div class="checkbox"><span class="checkbox-tick">✓</span></div><span class="topic-text">${topic.text}</span>${topic.cert ? '<span class="cert-tag">⚡ CERT</span>' : ''}`;
+      itemsWrap.appendChild(item);
+    });
+    container.appendChild(sectionEl);
+  });
+  updateProgress();
+  const done = DATA.flatMap(s => s.topics).filter(t => checked[t.id]).length;
+  if (done > 0) { setStatus('saved', `Resumed — ${done} topics done ✓`); setTimeout(() => setStatus('', ''), 2500); }
+}
+
+function toggleItem(topicId, sectionId) {
+  checked[topicId] = !checked[topicId];
+  document.getElementById('item_' + topicId).classList.toggle('done', !!checked[topicId]);
+  updateSectionBadge(sectionId);
+  updateProgress();
+  saveProgress();
+}
+
+function updateSectionBadge(sectionId) {
+  const section = DATA.find(s => s.id === sectionId);
+  if (!section) return;
+  const doneCnt = section.topics.filter(t => checked[t.id]).length;
+  const total = section.topics.length;
+  const badge = document.getElementById('badge_' + sectionId);
+  if (badge) { badge.textContent = `${doneCnt}/${total}`; badge.className = 'section-badge' + (doneCnt === total ? ' all-done' : ''); }
+}
+
+function updateProgress() {
+  const all = DATA.flatMap(s => s.topics);
+  const total = all.length;
+  const done = all.filter(t => checked[t.id]).length;
+  document.getElementById('progress-text').textContent = `${done} / ${total} done`;
+  document.getElementById('progress-fill').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+}
+
+function toggleSection(id) { document.getElementById('sec_' + id).classList.toggle('collapsed'); }
+function expandAll()  { document.querySelectorAll('.section').forEach(s => s.classList.remove('collapsed')); }
+function collapseAll(){ document.querySelectorAll('.section').forEach(s => s.classList.add('collapsed')); }
+
+function clearAll() {
+  if (!confirm('Reset all progress?')) return;
+  checked = {};
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  buildUI();
+}
+
+function filterDone(showAll) {
+  showAllMode = showAll;
+  document.querySelectorAll('.topic-item').forEach(item => {
+    if (!showAll && item.classList.contains('done')) item.classList.add('hidden');
+    else item.classList.remove('hidden');
+  });
+}
+
+function searchTopics() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  if (!q) {
+    document.querySelectorAll('.section').forEach(s => { s.classList.remove('hidden'); s.classList.remove('collapsed'); });
+    document.querySelectorAll('.topic-item').forEach(i => i.classList.remove('hidden'));
+    return;
+  }
+  DATA.forEach(section => {
+    let anyMatch = false;
+    section.topics.forEach(topic => {
+      const item = document.getElementById('item_' + topic.id);
+      if (!item) return;
+      const matches = topic.text.toLowerCase().includes(q);
+      item.classList.toggle('hidden', !matches);
+      if (matches) anyMatch = true;
+    });
+    const secEl = document.getElementById('sec_' + section.id);
+    if (secEl) { secEl.classList.toggle('hidden', !anyMatch); if (anyMatch) secEl.classList.remove('collapsed'); }
+  });
+}
+
+buildUI();
+</script>
+</body>
+</html>
